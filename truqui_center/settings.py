@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django_prose_editor",
     "src.infrastructure.database.page",
     "src.infrastructure.database.menu",
     "src.infrastructure.database.blog",
