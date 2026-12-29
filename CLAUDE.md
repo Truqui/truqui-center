@@ -55,9 +55,12 @@ ORM is allowed at all layers as a pragmatic exception.
   1. `Prior this change ...` — what the situation was before
   2. `This change ...` — what the commit does and why
   3. `Assistant-model: <model name>` — e.g. `Assistant-model: Claude Sonnet 4.6`
+- Do not add `Co-Authored-By` lines for the assistant — `Assistant-model` already covers it
 - Before each commit — including `git commit --amend` or any other operation
   that creates or rewrites a commit — show the list of staged/changed files
-  and wait for explicit user approval before proceeding
+  and wait for explicit user approval before proceeding. List each file as a
+  project-relative path with the line of the first change (`src/file.py:42`),
+  one per line
 - Run `pre-commit run` before every commit; fix all issues before committing
 - Prefer small, focused commits — one logical change per commit; when two changes are independent (even if similar), split them into separate commits
 

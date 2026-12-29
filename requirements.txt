@@ -3,6 +3,9 @@ gunicorn==26.0.0
 Django==5.2.13
 sqlparse==0.5.5
 psycopg2-binary==2.9.12
+django-js-asset==5.0.0
+django-prose-editor==0.32.0
+nh3==0.3.8
 Pillow==11.2.1
 ruff==0.15.12
 pre-commit==4.6.0
