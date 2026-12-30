@@ -1,0 +1,10 @@
+<div class="prose max-w-none
+            [&_li>p]:my-0 [&_li>p+p]:mt-3
+            [&_ol[data-type=upper-alpha]]:list-[upper-alpha] [&_ol[data-type=upper-roman]]:list-[upper-roman] [&_ol[data-type=disc]]:list-disc
+            prose-code:before:content-none prose-code:after:content-none
+            prose-blockquote:[quotes:none]
+            prose-table:block prose-table:overflow-x-auto
+            prose-th:border prose-th:border-border prose-th:px-3 prose-th:py-2 [&_th>p]:my-0 [&_th>p+p]:mt-3
+            prose-td:border prose-td:border-border prose-td:px-3 prose-td:py-2 [&_td>p]:my-0 [&_td>p+p]:mt-3">
+    {{ content|safe }}
+</div>

@@ -21,6 +21,6 @@
     {% if page.description %}
     <p class="text-muted mb-6">{{ page.description }}</p>
     {% endif %}
-    <div>{{ page.content|safe }}</div>
+    {% include "_rich_text.html" with content=page.content %}
 </article>
 {% endblock %}
