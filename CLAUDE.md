@@ -22,6 +22,7 @@ ORM is allowed at all layers as a pragmatic exception.
 - src/domain/{module}/ → business logic
 - src/infrastructure/database/{module}/ → models, querysets, queries, operations
 - src/infrastructure/external/ → Telegram
+- src/infrastructure/utils/{topic}.py → technical helpers shared between modules, one file per topic
 - tests/unit/application/{module}/ → without database
 - tests/integration/{module}/ → with database
 - tests/e2e/ → end-to-end tests
