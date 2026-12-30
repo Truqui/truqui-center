@@ -13,8 +13,7 @@ Personal web application to centralise personal content and projects.
 | Backend | Django 5.2, Python 3.12 |
 | Database | PostgreSQL 16 |
 | Frontend | HTMX, Alpine.js, Tailwind CSS |
-| Auth | django-allauth (email + 2FA) |
-| Logging | Loguru |
+| Content editor | django-prose-editor |
 | Linter / formatter | Ruff |
 | Type checker | mypy (strict) |
 
@@ -30,7 +29,7 @@ interface → application → domain → infrastructure
 
 | Layer | Path | Responsibility |
 |---|---|---|
-| Interface | `src/interface/<module>/` | HTTP handlers, webhooks |
+| Interface | `src/interface/web/<module>/` | HTTP views, templates, static assets |
 | Application | `src/application/<module>/` | Use cases (`<verb>_<noun>.py`) |
 | Domain | `src/domain/<module>/` | Business logic |
 | Infrastructure | `src/infrastructure/database/<module>/` | Models, querysets, queries, operations |
@@ -41,6 +40,15 @@ The ORM is allowed at all layers as a pragmatic exception.
 ---
 
 ## Modules
+
+### Home
+
+The home page (`/`) is configured via the Django admin (`/admin/` → **Site settings**):
+
+- **Home mode** `Blog` (default): shows the list of published posts.
+- **Home mode** `Page`: shows the page selected in **Home page**. If no page is selected or it is not published, the list of posts is shown instead.
+
+---
 
 ### Pages
 
@@ -112,6 +120,21 @@ To expose the teams page in the navigation bar, create a `MenuItem` entry via th
 
 ---
 
+## Content editor
+
+The content of pages and blog posts is written in a visual editor in the Django admin. It supports bold, italic, two heading levels, lists, links, block quotes, code and tables. The allowed formatting is defined in `RICH_TEXT_EXTENSIONS` (`truqui_center/settings.py`).
+
+When content is saved from the admin:
+
+- Any other formatting is removed, including inline styles, images and scripts.
+- Links typed without a protocol are completed: `example.com` becomes `https://example.com` and `ana@example.com` becomes `mailto:ana@example.com`. Links to pages of the site must start with `/` (e.g. `/teams/`).
+
+This only applies to the admin: calling `.save()` from code stores the content as is.
+
+On the public site, formatted content is styled by the `_rich_text.html` template.
+
+---
+
 ## CSS development
 
 Tailwind CSS is compiled ahead of time — the project does **not** use the Tailwind CDN. The compiled stylesheet is committed to the repository at `src/interface/web/static/css/styles.css`.
@@ -165,7 +188,13 @@ All CSS goes through `src/interface/web/static/css/input.css`. Add hand-written 
    docker compose exec app python manage.py migrate
    ```
 
-4. Open the app at [http://localhost:8000](http://localhost:8000).
+4. Create an admin user:
+
+   ```bash
+   docker compose exec app python manage.py createsuperuser
+   ```
+
+5. Open the app at [http://localhost:8000](http://localhost:8000) and the admin at [http://localhost:8000/admin/](http://localhost:8000/admin/).
 
 ---
 
@@ -175,7 +204,8 @@ All CSS goes through `src/interface/web/static/css/input.css`. Add hand-written 
 |---|---|---|---|
 | `SECRET_KEY` | — | Yes | Django secret key |
 | `DEBUG` | `False` | No | Enable Django debug mode |
-| `ALLOWED_HOSTS` | `localhost,127.0.0.1` | No | Comma-separated allowed hosts |
+| `ALLOWED_HOSTS` | — | If `DEBUG` is `False` | Comma-separated allowed hosts |
+| `SECURE_SSL_REDIRECT` | `True` | No | Redirect HTTP to HTTPS. Only applies if `DEBUG` is `False` |
 | `POSTGRES_DB` | — | Yes | Database name |
 | `POSTGRES_USER` | — | Yes | Database user |
 | `POSTGRES_PASSWORD` | — | Yes | Database password |
@@ -191,8 +221,12 @@ All CSS goes through `src/interface/web/static/css/input.css`. Add hand-written 
 | `THEME_BANNER_FG` | `#ffffff` | No | Page banner title text colour |
 | `THEME_MAIN_BG` | `#ffffff` | No | Main content box background colour |
 | `THEME_MAIN_BORDER` | `#e5e7eb` | No | Main content box border colour |
+| `THEME_SURFACE` | `#555555` | No | Nav and footer background colour |
+| `THEME_SURFACE_FG` | `#ffffff` | No | Nav and footer text colour |
+| `THEME_SURFACE_BORDER` | `#e5e7eb` | No | Nav and footer border colour |
 | `THEME_NAV_ACTIVE` | `#111827` | No | Active nav item background colour |
 | `THEME_CARD` | `#ffffff` | No | Card background colour (e.g. team listing cards) |
+| `THEME_FONT_FAMILY` | — | No | Custom font family (system font if empty) |
 
 ---
 
@@ -211,7 +245,7 @@ Run the type checker:
 docker compose exec app mypy .
 ```
 
-Pre-commit hooks (Ruff check + format) run automatically on every commit. To install them locally:
+Pre-commit hooks (Ruff check, Ruff format and the test suite) run automatically on every commit. The tests run inside Docker, so the services must be running. To install the hooks locally:
 
 ```bash
 pip install pre-commit
