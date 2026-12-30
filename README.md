@@ -35,6 +35,7 @@ interface → application → domain → infrastructure
 | Domain | `src/domain/<module>/` | Business logic |
 | Infrastructure | `src/infrastructure/database/<module>/` | Models, querysets, queries, operations |
 | External | `src/infrastructure/external/` | Third-party integrations (e.g. Telegram) |
+| Utils | `src/infrastructure/utils/<topic>.py` | Technical helpers shared between modules, one file per topic |
 
 The ORM is allowed at all layers as a pragmatic exception.
 
