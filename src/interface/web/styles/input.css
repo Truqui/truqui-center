@@ -18,7 +18,7 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-@source "../../templates";
+@source "../templates";
 
 @theme {
   --color-background: #ffffff;
