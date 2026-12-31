@@ -1,6 +1,6 @@
 TAILWIND_VERSION = 4.3.1
 TAILWIND_BIN = /tmp/tailwindcss-$(TAILWIND_VERSION)
-TAILWIND_INPUT = src/interface/web/static/css/input.css
+TAILWIND_INPUT = src/interface/web/styles/input.css
 TAILWIND_OUTPUT = src/interface/web/static/css/styles.css
 
 $(TAILWIND_BIN):

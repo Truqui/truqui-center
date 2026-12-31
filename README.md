@@ -137,7 +137,7 @@ The first run downloads the Tailwind CLI binary to `/tmp/` automatically. No Nod
 
 ### Adding custom CSS
 
-All CSS goes through `src/interface/web/static/css/input.css`. Add hand-written styles or `@import` statements for third-party libraries below the `@theme` block — they will be included in the compiled output.
+All CSS goes through `src/interface/web/styles/input.css`. It is kept outside `static/` because it is only used to build `styles.css` and is not served. Add hand-written styles or `@import` statements for third-party libraries below the `@theme` block — they will be included in the compiled output.
 
 ---
 
