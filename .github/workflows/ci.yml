@@ -52,6 +52,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - run: python manage.py collectstatic --noinput
+        env:
+          SECRET_KEY: ci-dummy-secret-key
       - run: python manage.py test
         env:
           SECRET_KEY: ci-dummy-secret-key
