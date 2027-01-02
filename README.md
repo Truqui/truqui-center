@@ -149,10 +149,11 @@ All CSS goes through `src/interface/web/styles/input.css`. It is kept outside `s
 
 ### Setup
 
-1. Copy the environment template and fill in the values:
+1. Copy the two environment templates and fill in the values:
 
    ```bash
-   cp .env.example .env
+   cp .env.config.example .env.config
+   install -m 600 .env.secrets.example .env.secrets   # readable only by your user
    ```
 
 2. Build and start the services:
@@ -179,33 +180,40 @@ All CSS goes through `src/interface/web/styles/input.css`. It is kept outside `s
 
 ## Environment variables
 
-| Variable | Default | Required | Description |
-|---|---|---|---|
-| `SECRET_KEY` | — | Yes | Django secret key |
-| `DEBUG` | `False` | No | Enable Django debug mode |
-| `ALLOWED_HOSTS` | — | If `DEBUG` is `False` | Comma-separated allowed hosts |
-| `SECURE_SSL_REDIRECT` | `True` | No | Redirect HTTP to HTTPS. Only applies if `DEBUG` is `False` |
-| `POSTGRES_DB` | — | Yes | Database name |
-| `POSTGRES_USER` | — | Yes | Database user |
-| `POSTGRES_PASSWORD` | — | Yes | Database password |
-| `POSTGRES_HOST` | `localhost` | No | Database host (`db` inside Docker) |
-| `POSTGRES_PORT` | `5432` | No | Database port |
-| `SITE_NAME` | `My Site` | No | Site name shown in the nav and page title |
-| `THEME_BACKGROUND` | `#ffffff` | No | Background colour |
-| `THEME_FOREGROUND` | `#111827` | No | Default text colour |
-| `THEME_MUTED` | `#6b7280` | No | Muted text colour |
-| `THEME_BORDER` | `#e5e7eb` | No | Border colour |
-| `THEME_PRIMARY` | `#111827` | No | Primary/brand colour |
-| `THEME_BANNER` | `#555555` | No | Page banner background colour |
-| `THEME_BANNER_FG` | `#ffffff` | No | Page banner title text colour |
-| `THEME_MAIN_BG` | `#ffffff` | No | Main content box background colour |
-| `THEME_MAIN_BORDER` | `#e5e7eb` | No | Main content box border colour |
-| `THEME_SURFACE` | `#555555` | No | Nav and footer background colour |
-| `THEME_SURFACE_FG` | `#ffffff` | No | Nav and footer text colour |
-| `THEME_SURFACE_BORDER` | `#e5e7eb` | No | Nav and footer border colour |
-| `THEME_NAV_ACTIVE` | `#111827` | No | Active nav item background colour |
-| `THEME_CARD` | `#ffffff` | No | Card background colour (e.g. team listing cards) |
-| `THEME_FONT_FAMILY` | — | No | Custom font family (system font if empty) |
+The environment variables are split into two files:
+
+- `.env.config`: settings that are not secret, such as the site name and the theme colours.
+- `.env.secrets`: passwords, keys and tokens.
+
+Neither file is committed to git or included in the Docker image. When you add a variable, add it to the matching `.example` file too, never with a real secret.
+
+| Variable | File | Default | Required | Description |
+|---|---|---|---|---|
+| `SECRET_KEY` | `.env.secrets` | — | Yes | Django secret key |
+| `DEBUG` | `.env.config` | `False` | No | Enable Django debug mode |
+| `ALLOWED_HOSTS` | `.env.config` | — | If `DEBUG` is `False` | Comma-separated allowed hosts |
+| `SECURE_SSL_REDIRECT` | `.env.config` | `True` | No | Redirect HTTP to HTTPS. Only applies if `DEBUG` is `False` |
+| `POSTGRES_DB` | `.env.config` | — | Yes | Database name |
+| `POSTGRES_USER` | `.env.config` | — | Yes | Database user |
+| `POSTGRES_PASSWORD` | `.env.secrets` | — | Yes | Database password |
+| `POSTGRES_HOST` | `.env.config` | `localhost` | No | Database host (`db` inside Docker) |
+| `POSTGRES_PORT` | `.env.config` | `5432` | No | Database port |
+| `SITE_NAME` | `.env.config` | `My Site` | No | Site name shown in the nav and page title |
+| `THEME_BACKGROUND` | `.env.config` | `#ffffff` | No | Background colour |
+| `THEME_FOREGROUND` | `.env.config` | `#111827` | No | Default text colour |
+| `THEME_MUTED` | `.env.config` | `#6b7280` | No | Muted text colour |
+| `THEME_BORDER` | `.env.config` | `#e5e7eb` | No | Border colour |
+| `THEME_PRIMARY` | `.env.config` | `#111827` | No | Primary/brand colour |
+| `THEME_BANNER` | `.env.config` | `#555555` | No | Page banner background colour |
+| `THEME_BANNER_FG` | `.env.config` | `#ffffff` | No | Page banner title text colour |
+| `THEME_MAIN_BG` | `.env.config` | `#ffffff` | No | Main content box background colour |
+| `THEME_MAIN_BORDER` | `.env.config` | `#e5e7eb` | No | Main content box border colour |
+| `THEME_SURFACE` | `.env.config` | `#555555` | No | Nav and footer background colour |
+| `THEME_SURFACE_FG` | `.env.config` | `#ffffff` | No | Nav and footer text colour |
+| `THEME_SURFACE_BORDER` | `.env.config` | `#e5e7eb` | No | Nav and footer border colour |
+| `THEME_NAV_ACTIVE` | `.env.config` | `#111827` | No | Active nav item background colour |
+| `THEME_CARD` | `.env.config` | `#ffffff` | No | Card background colour (e.g. team listing cards) |
+| `THEME_FONT_FAMILY` | `.env.config` | — | No | Custom font family (system font if empty) |
 
 ---
 
